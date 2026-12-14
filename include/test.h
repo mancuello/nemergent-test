@@ -1,6 +1,7 @@
 #ifndef TEST_H
 # define TEST_H
 # include <stddef.h>
+# include <pthread.h>
 
 typedef struct s_list
 {
@@ -14,6 +15,14 @@ typedef struct s_args
 	int		qty_numbers;
 }	t_args;
 
+typedef struct s_worker
+{
+	pthread_t			id;
+	t_list				*pos_list;
+	t_list				*neg_list;
+	pthread_mutex_t	*pos_lock;
+	pthread_mutex_t	*neg_lock;
+}	t_worker;
 
 
 #endif

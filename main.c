@@ -14,7 +14,7 @@ int	main(int argc, char **argv)
 	if (argc != 3)
 		return (printf("Error"), 0);
 	init_args(argv, &args);
-	run_program(args);
+	run_program(&args);
 	return (0);
 }
 

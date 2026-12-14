@@ -1,6 +1,7 @@
 NAME		= program
 
 SRC			= main.c\
+			  src/program.c
 
 OBJ			= $(SRC:.c=.o)
 
