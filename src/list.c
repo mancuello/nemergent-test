@@ -2,11 +2,16 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-void	print_list(t_list *list)
+void	print_list(t_list *list, int positive)
 {
+	char *msg = "neg_list";
+	if (positive)
+	{
+		msg = "pos_list";
+	}
 	for(int i = 0; i < (int)list->size; i++)
 	{
-		printf("pos_list[%d]: %d\n", i, list->value[i]);
+		printf("%s[%d]: %d\n", msg, i, list->value[i]);
 	}
 }
 

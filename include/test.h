@@ -27,7 +27,7 @@ typedef struct s_worker
 
 void	list_add(t_list *list, pthread_mutex_t *lock, int n);
 void	run_program(t_args *args);
-void	print_list(t_list *list);
+void	print_list(t_list *list, int i);
 
 
 #endif
