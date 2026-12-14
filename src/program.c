@@ -1,7 +1,9 @@
 #include "test.h"
 #include <pthread.h>
+#include <stdio.h>
+#include <stdlib.h>
 
-static void	routine(void *args)
+static void	*routine(void *args)
 {
 	t_worker *w = (t_worker *)args;
 	for (int i = 0; i < w->qty_numbers; i++)
@@ -30,9 +32,11 @@ void	run_program(t_args *args)
 	pthread_mutex_t neg_lock;
 	t_worker		*worker;
 
-	if (malloc(sizeof(t_worker) * args->threads) != 0)
+	worker = malloc(sizeof(t_worker) * args->threads);
+	if (!worker)
 	{
-		return (printf("Error en malloc\n"), 0);
+		printf("Error en malloc\n");
+		return ;
 	}
 	for (int i = 0; i < args->threads; i++)
 	{
@@ -43,7 +47,7 @@ void	run_program(t_args *args)
 		worker[i].qty_numbers = args->qty_numbers;
 	}
 	pthread_mutex_init(&pos_lock, NULL);
-	phtread_mutex_init(&neg_lock, NULL);
+	pthread_mutex_init(&neg_lock, NULL);
 	if (!init_threads(worker, args))
 	{
 		pthread_mutex_destroy(&pos_lock);
@@ -61,6 +65,6 @@ void	run_program(t_args *args)
 	print_list(&pos_list);
 	//print_list(&neg_list);
 	free(pos_list.value);
-	free(neg_list.size);
+	//free(neg_list.size);
 	return ;
 }

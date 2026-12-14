@@ -1,5 +1,6 @@
 #include "test.h"
 #include <stdio.h>
+#include <stdlib.h>
 
 static void init_args(char **argv, t_args *args)
 {

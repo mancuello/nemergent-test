@@ -1,9 +1,12 @@
 #include "test.h"
+#include <stdio.h>
+#include <stdlib.h>
+
 void	print_list(t_list *list)
 {
-	for(int i = 0; i < list->size; i++)
+	for(int i = 0; i < (int)list->size; i++)
 	{
-		printf("pos_list[%d]: %d", i, list->value);
+		printf("pos_list[%d]: %d\n", i, list->value[i]);
 	}
 }
 
