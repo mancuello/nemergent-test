@@ -1,4 +1,12 @@
 #include "test.h"
+void	print_list(t_list *list)
+{
+	for(int i = 0; i < list->size; i++)
+	{
+		printf("pos_list[%d]: %d", i, list->value);
+	}
+}
+
 
 void	list_add(t_list *list, pthread_mutex_t *mutex, int n)
 {
