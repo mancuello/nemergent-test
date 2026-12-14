@@ -2,6 +2,7 @@
 # define TEST_H
 # include <stddef.h>
 # include <pthread.h>
+# define MAX_THREADS 1000
 
 typedef struct s_list
 {
