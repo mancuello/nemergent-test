@@ -9,7 +9,12 @@ static void	*routine(void *args)
 	for (int i = 0; i < w->qty_numbers; i++)
 	{
 		int n = rand();
-		list_add(w->pos_list, w->pos_lock, n); //agregar luego lista negativa
+		if (rand() % 2)
+			n = -n;
+		if (n < 0)
+			list_add(w->neg_list, w->neg_lock, n);
+		else
+			list_add(w->pos_list, w->pos_lock, n);
 	}
 	return (NULL);
 }
@@ -66,8 +71,8 @@ void	run_program(t_args *args)
 	pthread_mutex_destroy(&neg_lock);
 	free(worker);
 	print_list(&pos_list);
-	//print_list(&neg_list);
+	print_list(&neg_list);
 	free(pos_list.value);
-	//free(neg_list.size);
+	free(neg_list.value);
 	return ;
 }
