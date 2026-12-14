@@ -1,6 +1,21 @@
 #include "test.h"
 #include <pthread.h>
 
+static void	routine(void *args)
+{
+	void;
+}
+
+static int	init_threads(t_worker *worker, t_args *args)
+{
+	for (int i = 0; i < args->threads; i++)
+	{
+		if (pthread_create(&worker[i].id, NULL, routine, (void *)&worker[i]) != 0)
+		 return (printf("Error init threads."), 0);
+	}
+	return (1);
+}
+
 void	run_program(t_args *args)
 {
 	t_list			pos_list = {NULL, 0};
@@ -22,7 +37,13 @@ void	run_program(t_args *args)
 	}
 	pthread_mutex_init(&pos_lock, NULL);
 	phtread_mutex_init(&neg_lock, NULL);
-	init_threads(worker, args);
+	if (!init_threads(worker, args))
+	{
+		pthread_mutex_destroy(&pos_lock);
+		pthread_mutex_destroy(&neg_lock);
+		free(worker); //podria liberarse la lista inicializada y algun hilo que se haya creado
+		return ;
+	}
 	for (int i = 0; i < args->threads; i++)
 	{
 		pthread_join(worker[i].id, NULL);
