@@ -70,6 +70,8 @@ void	run_program(t_args *args)
 	pthread_mutex_destroy(&pos_lock);
 	pthread_mutex_destroy(&neg_lock);
 	free(worker);
+	sort_list(&pos_list);
+	sort_list(&neg_list);
 	print_list(&pos_list, 1);
 	print_list(&neg_list, 0);
 	free(pos_list.value);

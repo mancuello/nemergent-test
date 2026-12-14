@@ -2,7 +2,8 @@ NAME		= program
 
 SRC			= main.c\
 			  src/program.c\
-			  src/list.c
+			  src/list.c\
+			  src/sort.c
 
 OBJ			= $(SRC:.c=.o)
 
