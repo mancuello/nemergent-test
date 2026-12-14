@@ -17,11 +17,12 @@ typedef struct s_args
 
 typedef struct s_worker
 {
-	pthread_t			id;
-	t_list				*pos_list;
-	t_list				*neg_list;
+	pthread_t		id;
+	t_list			*pos_list;
+	t_list			*neg_list;
 	pthread_mutex_t	*pos_lock;
 	pthread_mutex_t	*neg_lock;
+	int				qty_numbers;
 }	t_worker;
 
 

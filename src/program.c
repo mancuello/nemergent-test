@@ -3,7 +3,13 @@
 
 static void	routine(void *args)
 {
-	void;
+	t_worker *w = (t_worker *)args;
+	for (int i = 0; i < w->qty_numbers; i++)
+	{
+		int n = rand();
+		list_add(w->pos_list, n); //agregar luego lista negativa
+	}
+	return (NULL);
 }
 
 static int	init_threads(t_worker *worker, t_args *args)
@@ -34,6 +40,7 @@ void	run_program(t_args *args)
 		worker[i].pos_list = &pos_list;
 		worker[i].neg_lock = &neg_lock;
 		worker[i].pos_lock = &pos_lock;
+		worker[i].qty_numbers = args->qty_numbers;
 	}
 	pthread_mutex_init(&pos_lock, NULL);
 	phtread_mutex_init(&neg_lock, NULL);
