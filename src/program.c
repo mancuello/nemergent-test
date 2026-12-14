@@ -7,7 +7,7 @@ static void	routine(void *args)
 	for (int i = 0; i < w->qty_numbers; i++)
 	{
 		int n = rand();
-		list_add(w->pos_list, n); //agregar luego lista negativa
+		list_add(w->pos_list, w->pos_lock, n); //agregar luego lista negativa
 	}
 	return (NULL);
 }

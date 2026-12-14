@@ -25,5 +25,6 @@ typedef struct s_worker
 	int				qty_numbers;
 }	t_worker;
 
+void	list_add(t_list *list, pthread_mutex_t lock, int n);
 
 #endif
