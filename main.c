@@ -13,8 +13,12 @@ int	main(int argc, char **argv)
 {
 	t_args	args;
 	if (argc != 3)
-		return (printf("Error"), 0);
+	{
+		fprintf(stderr, "Uso: program <threads> <numbers_per_thread>\n");
+		return (0);
+	}
 	init_args(argv, &args);
+	srand(time(NULL));
 	run_program(&args);
 	return (0);
 }

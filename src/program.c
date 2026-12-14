@@ -19,7 +19,10 @@ static int	init_threads(t_worker *worker, t_args *args)
 	for (int i = 0; i < args->threads; i++)
 	{
 		if (pthread_create(&worker[i].id, NULL, routine, (void *)&worker[i]) != 0)
-		 return (printf("Error init threads."), 0);
+		{
+			fprintf(stderr, "Error: pthread create failed.\n");
+			return (0);
+		}
 	}
 	return (1);
 }
@@ -35,7 +38,7 @@ void	run_program(t_args *args)
 	worker = malloc(sizeof(t_worker) * args->threads);
 	if (!worker)
 	{
-		printf("Error en malloc\n");
+		fprintf(stderr, "Error: memory allocaction failed.\n");
 		return ;
 	}
 	for (int i = 0; i < args->threads; i++)
